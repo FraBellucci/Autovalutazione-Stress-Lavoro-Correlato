@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionario Stress Lavoro-Correlato</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h1 {
+            font-size: 18px;
+            color: #667eea;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .intro {
+            background: #f8f9ff;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .intro p {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            color: #667eea;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f8f9ff;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .question {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ddd;
+            transition: all 0.3s;
+        }
+
+        .question:hover {
+            border-left-color: #667eea;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+        }
+
+        .question-text {
+            font-size: 12px;
+            color: #333;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .options {
+            margin-top: 10px;
+        }
+
+        .option {
+            margin: 8px 0;
+        }
+
+        .option label {
+            font-size: 12px;
+            color: #555;
+            cursor: pointer;
+            padding-left: 8px;
+        }
+
+        .option input[type="radio"] {
+            cursor: pointer;
+            margin-right: 8px;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+
+        .warning p {
+            font-size: 12px;
+            color: #856404;
+            margin: 0;
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 12px;
+            color: #999;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Questionario Autovalutazione Stress Lavoro-Correlato</h1>
+            <p class="subtitle">Strumento di consapevolezza personale - Metodo HSE (Health and Safety Executive)</p>
+        </div>
+
+        <div class="intro">
+            <p><strong>Informazioni importanti:</strong></p>
+            <p>Questo questionario ti aiuta a riflettere sui fattori di stress presenti nel tuo ambiente lavorativo. Le risposte sono <strong>anonime e confidenziali</strong>, il PDF generato è solo per te.</p>
+            <p>Non si tratta di una diagnosi medica, ma di uno strumento di auto-consapevolezza. Se il questionario rileva livelli elevati di stress, ti verranno forniti suggerimenti pratici e indicazioni su chi contattare.</p>
+            <p><strong>Rispondi sinceramente</strong> pensando agli <strong>ultimi 6 mesi</strong> di lavoro.</p>
+        </div>
+	
+        <form id="stress-form">
+            <!-- SEZIONE 1: CONTENUTO DEL LAVORO -->
+            <div class="section">
+                <div class="section-title">📚 Sezione 1: Contenuto del Lavoro</div>
+
+                <div class="question">
+                    <p class="question-text">1. Il mio carico di lavoro è eccessivo rispetto al tempo disponibile</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q1" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q1" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q1" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q1" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q1" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-text">2. Devo svolgere compiti non di mia competenza o per i quali non sono formato</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q2" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q2" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q2" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q2" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q2" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-text">3. Ricevo richieste contrastanti o incompatibili tra loro</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q3" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q3" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q3" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q3" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q3" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-text">4. Il mio lavoro è monotono e poco stimolante</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q4" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q4" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q4" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q4" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q4" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEZIONE 2: CONTROLLO E AUTONOMIA -->
+            <div class="section">
+                <div class="section-title">⚙️ Sezione 2: Controllo e Autonomia</div>
+
+                <div class="question">
+                    <p class="question-text">5. Ho poca autonomia nel decidere come svolgere il mio lavoro</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q5" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q5" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q5" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q5" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q5" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-text">6. Non ho voce in capitolo sulle decisioni che mi riguardano</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q6" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q6" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q6" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q6" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q6" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-text">7. Non posso gestire le pause quando ne ho bisogno</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q7" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q7" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q7" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q7" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q7" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEZIONE 3: SUPPORTO -->
+            <div class="section">
+                <div class="section-title">🤝 Sezione 3: Supporto da Colleghi e Superiori</div>
+
+                <div class="question">
+                    <p class="question-text">8. Ricevo scarso supporto dai colleghi quando ho difficoltà</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q8" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q8" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q8" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q8" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q8" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-text">9. Il mio superiore non mi sostiene quando ho problemi</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q9" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q9" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q9" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q9" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q9" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-text">10. Mancano opportunità di confronto e dialogo con i superiori</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q10" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q10" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q10" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q10" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q10" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEZIONE 4: RELAZIONI -->
+            <div class="section">
+                <div class="section-title">👥 Sezione 4: Relazioni Interpersonali</div>
+
+                <div class="question">
+                    <p class="question-text">11. Ci sono tensioni o conflitti con colleghi o studenti</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q11" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q11" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q11" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q11" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q11" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-text">12. Sono esposto a comportamenti aggressivi, scortesi o intimidatori</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q12" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q12" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q12" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q12" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q12" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-text">13. Gestire le aspettative e richieste dei genitori è molto stressante</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q13" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q13" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q13" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q13" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q13" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEZIONE 5: RUOLO E CAMBIAMENTO -->
+            <div class="section">
+                <div class="section-title">🎯 Sezione 5: Chiarezza del Ruolo e Gestione del Cambiamento</div>
+
+                <div class="question">
+                    <p class="question-text">14. Non ho chiaro cosa ci si aspetta da me nel mio ruolo</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q14" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q14" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q14" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q14" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q14" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-text">15. I cambiamenti organizzativi sono frequenti e mal gestiti</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q15" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q15" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q15" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q15" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q15" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-text">16. Non vengo coinvolto nelle decisioni che riguardano il mio lavoro</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q16" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q16" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q16" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q16" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q16" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEZIONE 6: EQUILIBRIO VITA-LAVORO -->
+            <div class="section">
+                <div class="section-title">⚖️ Sezione 6: Equilibrio Vita-Lavoro e Riconoscimento</div>
+
+                <div class="question">
+                    <p class="question-text">17. Il lavoro mi porta via troppo tempo dalla vita personale e familiare</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q17" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q17" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q17" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q17" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q17" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-text">18. Il mio lavoro non viene riconosciuto o valorizzato</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q18" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q18" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q18" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q18" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q18" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-text">19. Mi sento emotivamente esaurito a fine giornata</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q19" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q19" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q19" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q19" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q19" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-text">20. Sento che il mio lavoro ha perso di significato</p>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q20" value="1" required> <label>Mai</label></div>
+                        <div class="option"><input type="radio" name="q20" value="2"> <label>Raramente</label></div>
+                        <div class="option"><input type="radio" name="q20" value="3"> <label>A volte</label></div>
+                        <div class="option"><input type="radio" name="q20" value="4"> <label>Spesso</label></div>
+                        <div class="option"><input type="radio" name="q20" value="5"> <label>Sempre</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning">
+                <p><strong>⚠️ Nota sulla privacy:</strong> Le risposte non vengono inviate a nessuno. Il PDF viene generato localmente sul tuo dispositivo e resta solo nelle tue mani.</p>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="btn">📄 Genera il mio Report PDF</button>
+            </div>
+        </form>
+
+        <div class="footer">
+            <p>Formazione Specifica Sicurezza - Personale Scolastico Rischio Basso</p>
+            <p>Strumento basato sul metodo HSE (Health and Safety Executive)</p>
+        </div>
+    </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+    document.getElementById('stress-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Calcola punteggi
+        const scores = {
+            contenuto: 0,
+            controllo: 0,
+            supporto: 0,
+            relazioni: 0,
+            ruolo: 0,
+            equilibrio: 0
+        };
+
+        // Sezione 1: Contenuto (q1-q4)
+        for(let i = 1; i <= 4; i++) {
+            scores.contenuto += parseInt(document.querySelector(`input[name="q${i}"]:checked`).value);
+        }
+
+        // Sezione 2: Controllo (q5-q7)
+        for(let i = 5; i <= 7; i++) {
+            scores.controllo += parseInt(document.querySelector(`input[name="q${i}"]:checked`).value);
+        }
+
+        // Sezione 3: Supporto (q8-q10)
+        for(let i = 8; i <= 10; i++) {
+            scores.supporto += parseInt(document.querySelector(`input[name="q${i}"]:checked`).value);
+        }
+
+        // Sezione 4: Relazioni (q11-q13)
+        for(let i = 11; i <= 13; i++) {
+            scores.relazioni += parseInt(document.querySelector(`input[name="q${i}"]:checked`).value);
+        }
+
+        // Sezione 5: Ruolo (q14-q16)
+        for(let i = 14; i <= 16; i++) {
+            scores.ruolo += parseInt(document.querySelector(`input[name="q${i}"]:checked`).value);
+        }
+
+        // Sezione 6: Equilibrio (q17-q20)
+        for(let i = 17; i <= 20; i++) {
+            scores.equilibrio += parseInt(document.querySelector(`input[name="q${i}"]:checked`).value);
+        }
+
+        const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
+
+        // Genera PDF
+        generatePDF(scores, totalScore);
+    });
+
+    function generatePDF(scores, totalScore) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        // Determina livello rischio
+        let riskLevel, riskColor, riskText;
+        if(totalScore <= 40) {
+            riskLevel = "BASSO";
+            riskColor = [40, 167, 69];
+            riskText = "La tua percezione dello stress lavorativo è nella norma.";
+        } else if(totalScore <= 60) {
+            riskLevel = "MEDIO";
+            riskColor = [255, 193, 7];
+            riskText = "Sono presenti alcuni fattori di stress che meritano attenzione.";
+        } else {
+            riskLevel = "ALTO";
+            riskColor = [220, 53, 69];
+            riskText = "Il livello di stress percepito è elevato. È consigliato richiedere supporto.";
+        }
+
+        // PAGINA 1 - Intestazione e Punteggi
+        doc.setFontSize(18);
+        doc.setTextColor(102, 126, 234);
+        doc.text("Report Autovalutazione Stress Lavoro-Correlato", 105, 20, {align: "center"});
+
+        doc.setFontSize(10);
+        doc.setTextColor(100);
+        doc.text("Data: " + new Date().toLocaleDateString('it-IT'), 105, 28, {align: "center"});
+
+        doc.setDrawColor(102, 126, 234);
+        doc.setLineWidth(0.5);
+        doc.line(20, 32, 190, 32);
+
+        doc.setFontSize(14);
+        doc.setTextColor(0);
+        doc.text("Punteggio Totale: " + totalScore + "/100", 20, 42);
+
+        doc.setFontSize(12);
+        doc.setTextColor(...riskColor);
+        doc.text("Livello di Rischio: " + riskLevel, 20, 50);
+
+        doc.setFontSize(10);
+        doc.setTextColor(80);
+        doc.text(riskText, 20, 58, {maxWidth: 170});
+
+        // Punteggi per area
+        doc.setFontSize(12);
+        doc.setTextColor(102, 126, 234);
+        doc.text("Punteggi per Area:", 20, 70);
+
+        doc.setFontSize(10);
+        doc.setTextColor(0);
+        let yPos = 78;
+
+        const areas = [
+            {name: "Contenuto del Lavoro", score: scores.contenuto, max: 20},
+            {name: "Controllo e Autonomia", score: scores.controllo, max: 15},
+            {name: "Supporto", score: scores.supporto, max: 15},
+            {name: "Relazioni Interpersonali", score: scores.relazioni, max: 15},
+            {name: "Ruolo e Cambiamento", score: scores.ruolo, max: 15},
+            {name: "Equilibrio Vita-Lavoro", score: scores.equilibrio, max: 20}
+        ];
+
+       areas.forEach(area => {
+    doc.text(`${area.name}: ${area.score}/${area.max}`, 25, yPos);
+    
+    const barWidth = (area.score / area.max) * 120;
+    doc.setFillColor(102, 126, 234);
+    doc.rect(25, yPos + 2, barWidth, 4, 'F');
+    doc.setDrawColor(200);
+    doc.rect(25, yPos + 2, 120, 4);
+    
+    yPos += 12;
+});
+
+ // PAGINA 2 - Suggerimenti
+        doc.addPage();
+
+        doc.setFontSize(14);
+        doc.setTextColor(102, 126, 234);
+        doc.text("Suggerimenti Personalizzati", 20, 20);
+
+        doc.setFontSize(10);
+        doc.setTextColor(0);
+        yPos = 30;
+
+        if(riskLevel === "BASSO") {
+            const tips = [
+    "Continua a mantenere un buon equilibrio tra vita privata e lavoro, proteggendo gli spazi personali (famiglia, hobby, riposo) da richieste lavorative extra non urgenti.",
+    "Prenditi pause regolari durante la giornata: alzati ogni 60–90 minuti, fai qualche passo, sgranchisci spalle e collo e distogli lo sguardo dallo schermo per qualche minuto.",
+    "Coltiva relazioni positive con colleghi e colleghe, condividendo buone pratiche, difficoltà quotidiane e momenti di confronto informale che alleggeriscano la tensione.",
+    "Dedica tempo ad attività che ti aiutano a ricaricare le energie (lettura, camminate, sport, passioni personali), trattandole come impegni importanti quanto quelli di lavoro.",
+    "Mantieni una routine di sonno regolare, cercando di dormire 7–8 ore per notte e di avere orari abbastanza costanti di addormentamento e risveglio.",
+    "Osserva periodicamente il tuo livello di stress: se noti cambiamenti (stanchezza costante, irritabilità, difficoltà di concentrazione), considera di ripetere il questionario o di parlarne con il medico di base."
+];
+            
+            tips.forEach(tip => {
+                doc.text("• " + tip, 20, yPos, {maxWidth: 170});
+                yPos += 10;
+            });
+
+        } else if(riskLevel === "MEDIO") {
+            const tips = [
+    "Dedica qualche minuto a identificare le principali fonti di stress (es. carico di lavoro, gestione classe, burocrazia, conflitti) e prova ad affrontarle una alla volta, iniziando da quella che puoi cambiare più facilmente.",
+    "Parla con un collega di fiducia, con il Referente di plesso o con l'RLS: condividere le difficoltà riduce la sensazione di essere soli e può portare a trovare soluzioni concrete già sperimentate da altri.",
+    "Organizza meglio il carico di lavoro: usa una lista di priorità quotidiane o settimanali, distinguendo ciò che è urgente da ciò che può essere programmato, e prova a ritagliarti blocchi di tempo dedicati a un solo compito alla volta.",
+    "Inserisci nella tua routine brevi tecniche di rilassamento (es. respirazione lenta e profonda, brevi esercizi di stretching, mindfulness) durante le pause o al termine delle lezioni.",
+    "Stabilisci confini chiari tra lavoro e vita personale: definisci orari oltre i quali non leggi più email o messaggi di lavoro, e limita il tempo dedicato alle correzioni a fasce specifiche della giornata.",
+    "Se senti che il livello di stress sta crescendo, valuta di parlarne con il Dirigente Scolastico o con la figura di riferimento per la salute e sicurezza, per individuare possibili aggiustamenti organizzativi.",
+    "Considera la possibilità di confrontarti con il medico di base, soprattutto se compaiono sintomi fisici o psicologici persistenti (insonnia, mal di testa frequenti, irritabilità, ansia)."
+];
+
+            tips.forEach(tip => {
+                doc.text("• " + tip, 20, yPos, {maxWidth: 170});
+                yPos += 12;
+            });
+
+            yPos += 5;
+            doc.setFontSize(11);
+            doc.setTextColor(102, 126, 234);
+            doc.text("Esercizi Consigliati:", 20, yPos);
+            yPos += 8;
+
+            doc.setFontSize(10);
+            doc.setTextColor(0);
+
+            const exercises = [
+    {
+        title: "Respirazione 4-7-8:",
+        desc: "Siediti comodo, inspira dal naso per 4 secondi, trattieni il respiro per 7 secondi, espira lentamente dalla bocca per 8 secondi. Ripeti il ciclo per 4 volte, soprattutto la sera o dopo momenti di tensione."
+    },
+    {
+        title: "Pausa attiva:",
+        desc: "Ogni 2 ore alzati dalla postazione, cammina per almeno 5 minuti, muovi le spalle, il collo e le braccia. Questo aiuta a sciogliere la tensione muscolare e a “staccare” mentalmente."
+    },
+    {
+        title: "Journaling serale:",
+        desc: "Prima di andare a dormire, scrivi 3 cose positive accadute nella giornata (anche piccole). Questo esercizio aiuta a spostare l'attenzione solo dal problema al riconoscimento delle risorse e dei progressi."
+    }
+];
+            exercises.forEach(ex => {
+                doc.setFont(undefined, 'bold');
+                doc.text(ex.title, 25, yPos);
+                doc.setFont(undefined, 'normal');
+                yPos += 6;
+                doc.text(ex.desc, 25, yPos, {maxWidth: 165});
+                yPos += 12;
+            });
+
+        } else { // ALTO
+            doc.setTextColor(220, 53, 69);
+            doc.setFont(undefined, 'bold');
+            doc.text("⚠ È importante agire tempestivamente:", 20, yPos);
+            doc.setFont(undefined, 'normal');
+            yPos += 10;
+
+            doc.setTextColor(0);
+            const urgentTips = [
+    "Parla il prima possibile con il tuo medico di base o, se presente, con il Medico Competente della scuola, descrivendo con sincerità i sintomi che stai vivendo.",
+    "Contatta il Rappresentante dei Lavoratori per la Sicurezza (RLS) per segnalare le difficoltà e valutare insieme eventuali interventi organizzativi o di supporto.",
+    "Richiedi un colloquio con il Dirigente Scolastico per condividere la situazione e capire se è possibile redistribuire alcuni compiti o modificare alcuni aspetti organizzativi.",
+    "Valuta il supporto psicologico professionale (servizi ASL, consultori, psicologo di fiducia), soprattutto se senti che da solo/a fatichi a gestire ansia, tristezza o esaurimento emotivo.",
+    "Non isolarti: parla con una persona di fiducia (collega, familiare, amico) e chiedi supporto pratico ed emotivo, anche per prendere decisioni più serene.",
+    "Se i sintomi sono importanti (insonnia marcata, crisi di pianto, irritabilità forte, difficoltà a recarsi al lavoro), confrontati con il medico sull'eventuale necessità di un periodo di riposo o di ulteriori accertamenti."
+];
+            urgentTips.forEach(tip => {
+                doc.text("• " + tip, 20, yPos, {maxWidth: 170});
+                yPos += 12;
+            });
+
+            yPos += 5;
+            doc.setFontSize(11);
+            doc.setTextColor(102, 126, 234);
+            doc.text("Tecniche Immediate di Gestione:", 20, yPos);
+            yPos += 8;
+
+            doc.setFontSize(10);
+            doc.setTextColor(0);
+
+           const immediateTechniques = [
+    {
+        title: "Grounding 5-4-3-2-1:",
+        desc: "Quando senti salire ansia o agitazione, concentrati su ciò che ti circonda: individua 5 cose che vedi, 4 che puoi toccare, 3 che senti (rumori), 2 che annusi, 1 che assapori. Questo esercizio aiuta a riportare l'attenzione al presente."
+    },
+    {
+        title: "Box Breathing:",
+        desc: "Inspira lentamente per 4 secondi, trattieni il respiro per 4 secondi, espira per 4 secondi e resta in pausa per altri 4 secondi. Ripeti l'intera sequenza per 4–5 volte, in posizione seduta o in piedi, finché il respiro torna più regolare."
+    },
+    {
+        title: "Time-out emotivo:",
+        desc: "Se durante il lavoro senti un picco di ansia o tensione, quando possibile chiedi una breve pausa, esci dall'aula o dall'ufficio per qualche minuto, fai qualche passo, respira profondamente e rientra solo quando ti senti un po' più stabile."
+    }
+];
+
+            immediateTechniques.forEach(tech => {
+                doc.setFont(undefined, 'bold');
+                doc.text(tech.title, 25, yPos);
+                doc.setFont(undefined, 'normal');
+                yPos += 6;
+                doc.text(tech.desc, 25, yPos, {maxWidth: 165});
+                yPos += 12;
+            });
+        }
+
+        // PAGINA 3 - Risorse
+        doc.addPage();
+        
+        doc.setFontSize(14);
+        doc.setTextColor(102, 126, 234);
+        doc.text("Risorse e Contatti Utili", 20, 20);
+
+        yPos = 32;
+        doc.setFontSize(10);
+        doc.setTextColor(0);
+
+       const resources = [
+    {
+        title: "Nella tua scuola",
+        items: [
+            "Il Rappresentante dei Lavoratori per la Sicurezza (RLS) è il principale punto di riferimento per segnalare problemi di stress lavoro-correlato e per confrontarsi sulle condizioni organizzative.",
+            "Il Dirigente Scolastico può intervenire su orari, carichi, distribuzione dei compiti e organizzazione delle attività didattiche e funzionali.",
+            "Il Medico Competente, se previsto, può valutare lo stato di salute in rapporto al lavoro e proporre eventuali misure di tutela.",
+            "L'RSPP (Responsabile del Servizio di Prevenzione e Protezione) può supportare l'analisi dei rischi e la proposta di interventi correttivi o migliorativi."
+        ]
+    },
+    {
+        title: "Supporto esterno",
+        items: [
+            "Il medico di base è il primo punto di contatto sanitario per discutere dei sintomi fisici e psicologici legati allo stress e valutare eventuali approfondimenti.",
+            "I servizi ASL territoriali possono offrire sportelli dedicati ai rischi psicosociali e allo stress lavoro-correlato, con percorsi di ascolto e orientamento.",
+            "I consultori familiari spesso mettono a disposizione spazi di ascolto psicologico gratuiti o a costi contenuti.",
+            "Sono attivi numeri verdi di ascolto psicologico (es. 800-925070 e altri eventualmente attivati sul territorio) ai quali è possibile rivolgersi in caso di disagio importante."
+        ]
+    },
+    {
+        title: "Strategie di auto-aiuto",
+        items: [
+            "La pratica regolare di mindfulness e meditazione, anche tramite app dedicate (Headspace, Calm, Insight Timer o altre), può aiutare a migliorare gestione dell'ansia e qualità del sonno.",
+            "Un'attività fisica regolare, anche moderata (camminata veloce 30 minuti al giorno per più giorni a settimana), ha effetti positivi su umore ed energie.",
+            "Le tecniche di rilassamento come yoga dolce o tai chi aiutano a sciogliere tensioni muscolari e a migliorare la consapevolezza corporea.",
+            "I gruppi di auto-mutuo-aiuto tra docenti o personale scolastico permettono di condividere esperienze, strategie e di ridurre la sensazione di isolamento."
+        ]
+    }
+];
+
+        resources.forEach(section => {
+            doc.setFont(undefined, 'bold');
+            doc.setTextColor(102, 126, 234);
+            doc.text(section.title, 20, yPos);
+            yPos += 8;
+
+            doc.setFont(undefined, 'normal');
+            doc.setTextColor(0);
+
+            section.items.forEach(item => {
+                doc.text("• " + item, 25, yPos, {maxWidth: 165});
+                yPos += 8;
+            });
+
+            yPos += 5;
+        });
+
+        // Footer
+        doc.setFontSize(8);
+        doc.setTextColor(150);
+        doc.text("Questo report è confidenziale e riservato. Non ha valore diagnostico.", 105, 280, {align: "center", maxWidth: 170});
+
+        // Salva PDF
+        doc.save(`Report_Stress_${new Date().toISOString().split('T')[0]}.pdf`);
+
+        alert('✅ PDF generato con successo! Controlla i tuoi download.');
+    }
+</script>
+</body>
+</html>
